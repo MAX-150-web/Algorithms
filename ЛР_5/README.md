@@ -22,39 +22,23 @@
 
 ![Рисунок 1 — Исходный код в Visual Studio Code, часть 1](screenshots/code-1.png)
 
-Рисунок 1 — Исходный код в Visual Studio Code, часть 1
-
 ![Рисунок 2 — Исходный код в Visual Studio Code, часть 2](screenshots/code-2.png)
-
-Рисунок 2 — Исходный код в Visual Studio Code, часть 2
 
 ![Рисунок 3 — Исходный код в Visual Studio Code, часть 3](screenshots/code-3.png)
 
-Рисунок 3 — Исходный код в Visual Studio Code, часть 3
-
 ![Рисунок 4 — Исходный код в Visual Studio Code, часть 4](screenshots/code-4.png)
-
-Рисунок 4 — Исходный код в Visual Studio Code, часть 4
 
 ![Рисунок 5 — Исходный код в Visual Studio Code, часть 5](screenshots/code-5.png)
 
-Рисунок 5 — Исходный код в Visual Studio Code, часть 5
-
 ![Рисунок 6 — Исходный код в Visual Studio Code, часть 6](screenshots/code-6.png)
-
-Рисунок 6 — Исходный код в Visual Studio Code, часть 6
 
 ![Рисунок 7 — Исходный код в Visual Studio Code, часть 7](screenshots/code-7.png)
 
-Рисунок 7 — Исходный код в Visual Studio Code, часть 7
-
 ![Рисунок 8 — Исходный код в Visual Studio Code, часть 8](screenshots/code-8.png)
-
-Рисунок 8 — Исходный код в Visual Studio Code, часть 8
 
 ![Рисунок 9 — Исходный код в Visual Studio Code, часть 9](screenshots/code-9.png)
 
-Рисунок 9 — Исходный код в Visual Studio Code, часть 9
+Рисунок 1-9 — Исходный код в Visual Studio Code, часть 9
 
 ## Результат выполнения программы
 
