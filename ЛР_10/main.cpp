@@ -1,22 +1,16 @@
 #include <algorithm>
-#include <chrono>
-#include <iomanip>
 #include <iostream>
 #include <map>
 #include <memory>
-#include <numeric>
-#include <random>
-#include <stdexcept>
 #include <string>
 #include <utility>
-#include <vector>
 #ifdef _WIN32
 #include <windows.h>
 #endif
 
 using namespace std;
 
-class Tree {
+class AvlTree {
     struct Node {
         int key, height = 1;
         unique_ptr<Node> left, right;
@@ -25,7 +19,6 @@ class Tree {
 
     using Link = unique_ptr<Node>;
     Link root;
-    bool avl;
 
     static int height(const Link& n) { return n ? n->height : 0; }
 
@@ -84,36 +77,15 @@ class Tree {
         balance(n);
     }
 
-    static void print(const Link& n, int depth) {
+    static void inOrder(const Link& n) {
         if (!n) return;
-        print(n->right, depth + 1);
-        cout << string(depth * 4, ' ') << n->key << " (" << n->height << ")\n";
-        print(n->left, depth + 1);
+        inOrder(n->left);
+        cout << ' ' << n->key;
+        inOrder(n->right);
     }
 
 public:
-    explicit Tree(bool avl = true) : avl(avl) {}
-
-    ~Tree() {
-        while (root) {
-            if (root->left) rotate(root, true);
-            else {
-                auto right = move(root->right);
-                root = move(right);
-            }
-        }
-    }
-
-    void insert(int key) {
-        if (avl) {
-            insert(root, key);
-            return;
-        }
-        auto slot = &root;
-        while (*slot && (*slot)->key != key)
-            slot = key < (*slot)->key ? &(*slot)->left : &(*slot)->right;
-        if (!*slot) *slot = make_unique<Node>(key);
-    }
+    void insert(int key) { insert(root, key); }
 
     bool search(int key) const {
         const Node* n = root.get();
@@ -123,8 +95,12 @@ public:
     }
 
     void remove(int key) { remove(root, key); }
-    int rootKey() const { return root->key; }
-    void print() const { print(root, 0); }
+    void print() const {
+        cout << "Ключи:";
+        inOrder(root);
+        cout << '\n';
+        if (root) cout << "Корень: " << root->key << ", высота: " << root->height << '\n';
+    }
 };
 
 class Trie {
@@ -171,80 +147,28 @@ public:
     bool remove(const string& word) { return remove(root, word, 0); }
 };
 
-pair<double, double> measure(const vector<int>& keys, const vector<int>& queries, bool avl) {
-    using Clock = chrono::steady_clock;
-    using Milliseconds = chrono::duration<double, milli>;
-    Tree tree(avl);
-    auto start = Clock::now();
-    for (int key : keys) tree.insert(key);
-    auto inserted = Clock::now();
-    size_t found = 0;
-    for (int key : queries) found += tree.search(key);
-    auto searched = Clock::now();
-    if (found != queries.size()) throw logic_error("Не все ключи найдены");
-    return {Milliseconds(inserted - start).count(), Milliseconds(searched - inserted).count()};
-}
-
-void measurements() {
-    mt19937 random(10);
-    cout << fixed << setprecision(3);
-    cout << "Время, мс       |     N | Вставка BST |   Поиск BST | Вставка AVL |   Поиск AVL\n";
-    for (int size : {1000, 5000, 10000}) {
-        vector<int> sorted(size);
-        iota(sorted.begin(), sorted.end(), 1);
-        auto mixed = sorted;
-        shuffle(mixed.begin(), mixed.end(), random);
-        for (bool shuffled : {true, false}) {
-            const auto& keys = shuffled ? mixed : sorted;
-            auto [bstInsert, bstSearch] = measure(keys, mixed, false);
-            auto [avlInsert, avlSearch] = measure(keys, mixed, true);
-            cout << (shuffled ? "Случайные      " : "По возрастанию ")
-                 << " | " << setw(5) << size
-                 << " | " << setw(11) << bstInsert << " | " << setw(11) << bstSearch
-                 << " | " << setw(11) << avlInsert << " | " << setw(11) << avlSearch << '\n';
-        }
-    }
-}
-
-void showRotation(const string& name, int a, int b, int c) {
-    Tree tree;
-    for (int key : {a, b, c}) tree.insert(key);
-    cout << name << ": корень " << tree.rootKey() << '\n';
-}
-
-int main(int argc, char* argv[]) {
+int main() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
 #endif
-    if (argc > 1 && string(argv[1]) == "--time") {
-        measurements();
-        return 0;
-    }
 
-    cout << "Проверка поворотов после трёх вставок:\n";
-    showRotation("Правый", 30, 20, 10);
-    showRotation("Левый", 10, 20, 30);
-    showRotation("Левый-правый", 30, 10, 20);
-    showRotation("Правый-левый", 10, 30, 20);
-
-    Tree tree;
-    for (int key : {30, 20, 40, 10, 25, 50, 5, 15}) tree.insert(key);
-    cout << "\nAVL до удаления (в скобках высота узла):\n";
+    AvlTree tree;
+    for (int key : {10, 20, 30, 40, 50, 25}) tree.insert(key);
+    cout << "AVL-дерево после вставки:\n";
     tree.print();
-    cout << "Ключ 25: " << (tree.search(25) ? "найден" : "не найден") << '\n';
-    cout << "Ключ 99: " << (tree.search(99) ? "найден" : "не найден") << '\n';
+
     tree.remove(30);
-    cout << "\nAVL после удаления корня 30:\n";
+    cout << "AVL-дерево после удаления ключа 30:\n";
     tree.print();
+    cout << "Ключ 30: " << (tree.search(30) ? "найден" : "не найден") << '\n';
+    cout << "Ключ 25: " << (tree.search(25) ? "найден" : "не найден") << '\n';
 
     Trie trie;
-    for (const char* word : {"Кот", "Коты", "кот"}) trie.insert(word);
-    auto showWord = [&](const string& word) {
-        cout << "«" << word << "»: " << (trie.search(word) ? "найдено" : "не найдено") << '\n';
-    };
-    cout << "\nПрефиксное дерево до удаления:\n";
-    for (const char* word : {"Кот", "кот", "КОТ"}) showWord(word);
-    trie.remove("Кот");
-    cout << "После удаления «Кот»:\n";
-    for (const char* word : {"Кот", "Коты", "кот"}) showWord(word);
+    for (const char* word : {"кот", "котик", "дом"}) trie.insert(word);
+    cout << "\nПрефиксное дерево после вставки:\n";
+    cout << "Слово «кот»: " << (trie.search("кот") ? "найдено" : "не найдено") << '\n';
+    trie.remove("кот");
+    cout << "После удаления слова «кот»:\n";
+    cout << "Слово «кот»: " << (trie.search("кот") ? "найдено" : "не найдено") << '\n';
+    cout << "Слово «котик»: " << (trie.search("котик") ? "найдено" : "не найдено") << '\n';
 }
