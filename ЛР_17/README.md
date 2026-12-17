@@ -19,47 +19,43 @@
 
 Сериализация переводит записи в текстовый формат для хранения, а исключения передают сведения об ошибке обработчику. Классы Song, Album и Performer наследуются от Music. Каталог хранит записи в векторе умных указателей. Сортировка выполняется с помощью stable_sort, поиск — последовательным просмотром записей.
 
-![Рисунок 1 — Диаграмма классов UML](uml.png)
-
-Рисунок 1 — Диаграмма классов UML
-
 ![Рисунок 2 — Исходный код в Visual Studio Code, часть 1](screenshots/code-1.png)
 
-Рисунок 2 — Исходный код в Visual Studio Code, часть 1
+Рисунок 1 — Исходный код в Visual Studio Code, часть 1
 
 ![Рисунок 3 — Исходный код в Visual Studio Code, часть 2](screenshots/code-2.png)
 
-Рисунок 3 — Исходный код в Visual Studio Code, часть 2
+Рисунок 2 — Исходный код в Visual Studio Code, часть 2
 
 ![Рисунок 4 — Исходный код в Visual Studio Code, часть 3](screenshots/code-3.png)
 
-Рисунок 4 — Исходный код в Visual Studio Code, часть 3
+Рисунок 3 — Исходный код в Visual Studio Code, часть 3
 
 ![Рисунок 5 — Исходный код в Visual Studio Code, часть 4](screenshots/code-4.png)
 
-Рисунок 5 — Исходный код в Visual Studio Code, часть 4
+Рисунок 4 — Исходный код в Visual Studio Code, часть 4
 
 ![Рисунок 6 — Исходный код в Visual Studio Code, часть 5](screenshots/code-5.png)
 
-Рисунок 6 — Исходный код в Visual Studio Code, часть 5
+Рисунок 5 — Исходный код в Visual Studio Code, часть 5
 
 ![Рисунок 7 — Исходный код в Visual Studio Code, часть 6](screenshots/code-6.png)
 
-Рисунок 7 — Исходный код в Visual Studio Code, часть 6
+Рисунок 6 — Исходный код в Visual Studio Code, часть 6
 
 ![Рисунок 8 — Исходный код в Visual Studio Code, часть 7](screenshots/code-7.png)
 
-Рисунок 8 — Исходный код в Visual Studio Code, часть 7
+Рисунок 7 — Исходный код в Visual Studio Code, часть 7
 
 ## Результат выполнения программы
 
 ![Рисунок 9 — Загрузка, сортировка и поиск в Visual Studio Code](screenshots/run.png)
 
-Рисунок 9 — Загрузка, сортировка и поиск в Visual Studio Code
+Рисунок 8 — Загрузка, сортировка и поиск в Visual Studio Code
 
 ![Рисунок 10 — Сохранение, загрузка и обработка ошибок в Visual Studio Code](screenshots/run-2.png)
 
-Рисунок 10 — Сохранение, загрузка и обработка ошибок в Visual Studio Code
+Рисунок 9 — Сохранение, загрузка и обработка ошибок в Visual Studio Code
 
 В первой проверке загрузил три записи. После сортировки длительности составили 215, 630 и 2420 с. По запросу «Летний» нашлась одна песня, а по имени «Ирина» — песня и альбом.
 
